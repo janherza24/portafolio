@@ -40,8 +40,9 @@
     #glcanvas {
       position: fixed;
       inset: 0;
-      z-index: -1 !important;
+      z-index: -1;
       pointer-events: none;
+      opacity: 0.6;
     }
 
     .content {
@@ -186,21 +187,9 @@
       position: relative;
     }
 
-    .section-canvas {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
     .section-header {
       text-align: center;
       margin-bottom: 3rem;
-      position: relative;
-      z-index: 1;
     }
 
     .section-title {
@@ -326,8 +315,6 @@
       gap: 1rem;
       max-width: 1000px;
       margin: 0 auto;
-      position: relative;
-      z-index: 1;
     }
 
     .skill-card-3d {
@@ -359,8 +346,6 @@
       gap: 1.5rem;
       max-width: 1000px;
       margin: 0 auto;
-      position: relative;
-      z-index: 1;
     }
 
     .certification-card-3d {
@@ -401,8 +386,6 @@
       gap: 1.5rem;
       max-width: 1000px;
       margin: 0 auto;
-      position: relative;
-      z-index: 1;
     }
 
     .education-card-3d {
@@ -499,7 +482,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 9999;
+      z-index: 1000;
       transition: opacity 0.5s ease, visibility 0.5s ease;
     }
 
@@ -648,7 +631,6 @@
     </section>
 
     <section class="section skills-section" id="habilidades">
-      <canvas id="skills-canvas" class="section-canvas"></canvas>
       <div class="section-header">
         <h2 class="section-title">Habilidades</h2>
         <p class="section-subtitle">Competencias técnicas y conocimientos especializados</p>
@@ -674,7 +656,6 @@
     </section>
 
     <section class="section">
-      <canvas id="certifications-canvas" class="section-canvas"></canvas>
       <div class="section-header">
         <h2 class="section-title">Certificaciones</h2>
         <p class="section-subtitle">Formación complementaria y actualizada</p>
@@ -705,7 +686,6 @@
     </section>
 
     <section class="section education-section" id="educacion">
-      <canvas id="education-canvas" class="section-canvas"></canvas>
       <div class="section-header">
         <h2 class="section-title">Educación</h2>
         <p class="section-subtitle">Formación académica profesional</p>
