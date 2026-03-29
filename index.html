@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jan Hernandez | Ingeniero de Sistemas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #3b82f6;
+      --secondary: #8b5cf6;
+      --accent: #ec4899;
+      --dark: #0f172a;
+      --darker: #020617;
+      --light: #f8fafc;
+      --gray: #94a3b8;
+      --success: #10b981;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--darker);
+      color: var(--light);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    #glcanvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1 !important;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: linear-gradient(to bottom, rgba(2, 6, 23, 0.95), transparent);
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--light);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--light);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+      opacity: 0.8;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      opacity: 1;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 6rem 2rem 4rem;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.5rem, 7vw, 4rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--light);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.2rem, 3vw, 1.5rem);
+      color: var(--gray);
+      margin-bottom: 1rem;
+      font-weight: 400;
+    }
+
+    .hero-location {
+      color: var(--gray);
+      font-size: 1rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .hero-about {
+      font-size: 1.1rem;
+      color: var(--gray);
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+    }
+
+    .contact-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: var(--light);
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .contact-btn:hover {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .contact-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .contact-btn.primary:hover {
+      background: #2563eb;
+    }
+
+    .section {
+      padding: 5rem 2rem;
+      position: relative;
+    }
+
+    .section-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--light);
+    }
+
+    .section-subtitle {
+      color: var(--gray);
+      font-size: 1rem;
+    }
+
+    .experience-section {
+      background: rgba(15, 23, 42, 0.3);
+      border-top: 1px solid rgba(99, 102, 241, 0.1);
+      border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+    }
+
+    .experience-item {
+      max-width: 900px;
+      margin: 0 auto 3rem;
+      padding: 2rem;
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid rgba(99, 102, 241, 0.15);
+      border-radius: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .experience-item:hover {
+      border-color: rgba(99, 102, 241, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .experience-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .experience-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--light);
+    }
+
+    .experience-company {
+      color: var(--primary);
+      font-weight: 500;
+      margin-top: 0.25rem;
+    }
+
+    .experience-date {
+      font-size: 0.85rem;
+      color: var(--gray);
+      background: rgba(59, 130, 246, 0.1);
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+    }
+
+    .experience-location {
+      font-size: 0.85rem;
+      color: var(--gray);
+      margin-bottom: 1rem;
+    }
+
+    .experience-description {
+      color: var(--gray);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+
+    .experience-achievements {
+      list-style: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .experience-achievements li {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    .experience-achievements li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+    }
+
+    .experience-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .highlight-tag {
+      padding: 0.25rem 0.75rem;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 20px;
+      font-size: 0.75rem;
+      color: var(--success);
+      font-weight: 500;
+    }
+
+    .skills-section {
+      background: rgba(15, 23, 42, 0.3);
+      border-top: 1px solid rgba(99, 102, 241, 0.1);
+      border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .skill-card-3d {
+      padding: 1.25rem;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(99, 102, 241, 0.15);
+      border-radius: 12px;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .skill-card-3d:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    .skill-card-3d span {
+      font-weight: 600;
+      color: var(--light);
+      font-size: 0.95rem;
+    }
+
+    .certifications-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .certification-card-3d {
+      padding: 1.5rem;
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid rgba(99, 102, 241, 0.15);
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .certification-card-3d:hover {
+      border-color: var(--secondary);
+      transform: translateY(-3px);
+    }
+
+    .certification-card-3d h4 {
+      color: var(--light);
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .certification-card-3d p {
+      color: var(--gray);
+      font-size: 0.85rem;
+    }
+
+    .education-section {
+      background: rgba(15, 23, 42, 0.3);
+      border-top: 1px solid rgba(99, 102, 241, 0.1);
+      border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+    }
+
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .education-card-3d {
+      padding: 1.5rem;
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid rgba(99, 102, 241, 0.15);
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .education-card-3d:hover {
+      border-color: var(--accent);
+    }
+
+    .education-card-3d h4 {
+      color: var(--light);
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .education-card-3d .institution {
+      color: var(--primary);
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .education-card-3d .date {
+      color: var(--gray);
+      font-size: 0.85rem;
+    }
+
+    footer {
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(99, 102, 241, 0.2);
+      background: rgba(2, 6, 23, 0.9);
+    }
+
+    footer p {
+      color: var(--gray);
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 1rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .nav-links a {
+        font-size: 0.8rem;
+      }
+
+      .section {
+        padding: 3rem 1rem;
+      }
+
+      .experience-item {
+        padding: 1.5rem;
+      }
+
+      .experience-header {
+        flex-direction: column;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    .loading-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--darker);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    .loading-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader {
+      width: 50px;
+      height: 50px;
+      border: 3px solid rgba(59, 130, 246, 0.2);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loader"></div>
+  </div>
+
+  <canvas id="glcanvas"></canvas>
+
+  <div class="content">
+    <nav>
+      <div class="logo">JH</div>
+      <ul class="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#educacion">Educación</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <div class="hero-badge">Ingeniero de Sistemas</div>
+        <h1>Jan Hernandez</h1>
+        <p class="hero-subtitle">Profesional en Tecnologías de la Información</p>
+        <p class="hero-location">
+          <span>📍</span> Guaduas, Cundinamarca, Colombia
+        </p>
+        <p class="hero-about">
+          Profesional de Ingeniería de Sistemas con 3 años de experiencia en administración y soporte de tecnologías de la información. 
+          Destaco por la optimización de procesos, incremento en la eficiencia operativa y logro efectivo de metas establecidas. 
+          Me impulsa la búsqueda constante de la excelencia e innovación, integrando mi vocación por las TI con un firme compromiso por resultados de alto impacto.
+        </p>
+        <div class="contact-buttons">
+          <a href="mailto:janneider1@gmail.com" class="contact-btn primary">
+            ✉️ janneider1@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/jan-hernandez-33a115214" target="_blank" class="contact-btn">
+            💼 LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience-section" id="experiencia">
+      <div class="section-header">
+        <h2 class="section-title">Experiencia Laboral</h2>
+        <p class="section-subtitle">Trayectoria profesional en soporte y gestión de TI</p>
+      </div>
+
+      <div class="experience-item">
+        <div class="experience-header">
+          <div>
+            <h3 class="experience-title">Soporte de Aplicación Nivel II</h3>
+            <p class="experience-company">Instituto Geográfico Agustín Codazzi (IGAC)</p>
+          </div>
+          <span class="experience-date">Abril 2024 - Presente</span>
+        </div>
+        <p class="experience-location">📍 Bogotá, Colombia</p>
+        <p class="experience-description">
+          Soporte y gestión del ciclo de vida de incidentes y requerimientos del nivel dos de la mesa de servicios 
+          de los sistemas de información geográfica para el sistema de administración del territorio a nivel nacional.
+        </p>
+        <ul class="experience-achievements">
+          <li>Gestión de incidencias mediante GLPI, asegurando cumplimiento de SLA y continuidad operativa</li>
+          <li>Soporte remoto a usuarios sobre sistemas de información</li>
+          <li>Desarrollo de consultas SQL orientadas a automatización de procesos y explotación de datos</li>
+          <li>Documentación técnica (manuales, guías y videos) para fortalecimiento de la base de conocimiento</li>
+        </ul>
+        <div class="experience-highlights">
+          <span class="highlight-tag">✓ Automatización de procesos SQL</span>
+          <span class="highlight-tag">✓ Mejora calidad de datos</span>
+          <span class="highlight-tag">✓ Reducción tiempos de resolución</span>
+        </div>
+      </div>
+
+      <div class="experience-item">
+        <div class="experience-header">
+          <div>
+            <h3 class="experience-title">Soporte Informático y Tecnológico</h3>
+            <p class="experience-company">Unidad Administrativa Especial de Catastro Distrital</p>
+          </div>
+          <span class="experience-date">Diciembre 2023</span>
+        </div>
+        <p class="experience-location">📍 Bogotá, Colombia</p>
+        <p class="experience-description">
+          Apoyo a la gestión para el proceso de gestión catastral en actividades operativas y trámites de correspondencia.
+        </p>
+        <ul class="experience-achievements">
+          <li>Digitalización y georreferenciación de predios utilizando QGIS</li>
+          <li>Validación y estructuración de información geoespacial conforme a estándares definidos</li>
+        </ul>
+        <div class="experience-highlights">
+          <span class="highlight-tag">✓ QGIS y georreferenciación</span>
+          <span class="highlight-tag">✓ Datos geoespaciales</span>
+        </div>
+      </div>
+
+      <div class="experience-item">
+        <div class="experience-header">
+          <div>
+            <h3 class="experience-title">Soporte de Infraestructura Tecnológica</h3>
+            <p class="experience-company">Agencia Catastral de Cundinamarca</p>
+          </div>
+          <span class="experience-date">Nov 2021 - Dic 2023</span>
+        </div>
+        <p class="experience-location">📍 Bogotá, Colombia</p>
+        <p class="experience-description">
+          Gestión de procesos informáticos, cartográficos y tecnológicos como tecnólogo de soporte.
+        </p>
+        <ul class="experience-achievements">
+          <li>Administración integral de infraestructura tecnológica (equipos, redes, impresoras, conectividad)</li>
+          <li>Gestión de Active Directory en entornos Windows Server (usuarios, políticas, control de accesos)</li>
+          <li>Configuración y administración de firewall Fortinet con políticas de seguridad y VPNs</li>
+          <li>Implementación de almacenamiento centralizado mediante NAS QNAP</li>
+          <li>Liderazgo del equipo de soporte técnico</li>
+        </ul>
+        <div class="experience-highlights">
+          <span class="highlight-tag">✓ Seguridad perimetral Fortinet</span>
+          <span class="highlight-tag">✓ Active Directory</span>
+          <span class="highlight-tag">✓ Liderazgo de equipo</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills-section" id="habilidades">
+      <canvas id="skills-canvas" class="section-canvas"></canvas>
+      <div class="section-header">
+        <h2 class="section-title">Habilidades</h2>
+        <p class="section-subtitle">Competencias técnicas y conocimientos especializados</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card-3d"><span>Atención de Usuarios</span></div>
+        <div class="skill-card-3d"><span>Mesa de Ayuda N2</span></div>
+        <div class="skill-card-3d"><span>SQL</span></div>
+        <div class="skill-card-3d"><span>PostgreSQL</span></div>
+        <div class="skill-card-3d"><span>Oracle</span></div>
+        <div class="skill-card-3d"><span>MySQL</span></div>
+        <div class="skill-card-3d"><span>Pandas</span></div>
+        <div class="skill-card-3d"><span>JSON</span></div>
+        <div class="skill-card-3d"><span>Windows Server</span></div>
+        <div class="skill-card-3d"><span>Active Directory</span></div>
+        <div class="skill-card-3d"><span>Firewall Fortinet</span></div>
+        <div class="skill-card-3d"><span>NAS QNAP</span></div>
+        <div class="skill-card-3d"><span>Redes</span></div>
+        <div class="skill-card-3d"><span>GLPI</span></div>
+        <div class="skill-card-3d"><span>QGIS</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <canvas id="certifications-canvas" class="section-canvas"></canvas>
+      <div class="section-header">
+        <h2 class="section-title">Certificaciones</h2>
+        <p class="section-subtitle">Formación complementaria y actualizada</p>
+      </div>
+
+      <div class="certifications-grid">
+        <div class="certification-card-3d">
+          <h4>Understanding Data Engineering</h4>
+          <p>Fundamentos de ingeniería de datos</p>
+        </div>
+        <div class="certification-card-3d">
+          <h4>Cybersecurity Essentials</h4>
+          <p>Conceptos esenciales de ciberseguridad</p>
+        </div>
+        <div class="certification-card-3d">
+          <h4>Python: Fundamentos hasta los detalles</h4>
+          <p>Programación completa en Python</p>
+        </div>
+        <div class="certification-card-3d">
+          <h4>SQL de Cero: Guía práctica con PostgreSQL</h4>
+          <p>Manejo de bases de datos SQL</p>
+        </div>
+        <div class="certification-card-3d">
+          <h4>Streamlined Data Ingestion with Pandas</h4>
+          <p>Manipulación y análisis de datos</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section education-section" id="educacion">
+      <canvas id="education-canvas" class="section-canvas"></canvas>
+      <div class="section-header">
+        <h2 class="section-title">Educación</h2>
+        <p class="section-subtitle">Formación académica profesional</p>
+      </div>
+
+      <div class="education-grid">
+        <div class="education-card-3d">
+          <h4>Especialización en Gestión de TI</h4>
+          <p class="institution">Corporación Unificada Nacional CUN</p>
+          <p class="date">Febrero 2026</p>
+        </div>
+        <div class="education-card-3d">
+          <h4>Ingeniero de Sistemas</h4>
+          <p class="institution">Fundación Universitaria del Área Andina</p>
+          <p class="date">Agosto 2022 - Febrero 2025</p>
+        </div>
+        <div class="education-card-3d">
+          <h4>Diplomado en Desarrollo y Calidad</h4>
+          <p class="institution">Fundación Universitaria Compensar</p>
+          <p class="date">Octubre 2022 - Marzo 2023</p>
+        </div>
+        <div class="education-card-3d">
+          <h4>Tecnólogo en Mantenimiento de Equipos</h4>
+          <p class="institution">Servicio Nacional de Aprendizaje SENA</p>
+          <p class="date">Noviembre 2018 - Noviembre 2021</p>
+        </div>
+        <div class="education-card-3d">
+          <h4>Técnico en Sistemas</h4>
+          <p class="institution">Servicio Nacional de Aprendizaje SENA</p>
+          <p class="date">Febrero 2016 - Noviembre 2016</p>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contacto">
+      <p>Jan Hernandez | Ingeniero de Sistemas | Colombia</p>
+      <p style="margin-top: 1rem;">
+        <a href="mailto:janneider1@gmail.com">janneider1@gmail.com</a> · 
+        <a href="https://www.linkedin.com/in/jan-hernandez-33a115214" target="_blank">LinkedIn</a>
+      </p>
+      <p style="margin-top: 1rem; opacity: 0.6;">© 2026 Todos los derechos reservados</p>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
